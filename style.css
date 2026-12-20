@@ -1,0 +1,386 @@
+* {
+    font-family: monospace;
+    line-height: 20px;
+}
+body {
+    background-color: #f5f0d8;
+}
+h1 {
+    text-align: center;
+    color: #faf8ef;
+}
+/* 2. Logo z animacją */
+.caleLogo {
+    overflow: hidden;
+}
+.tekstLogo {
+    background-color: #6b4423;
+    color: beige;
+    text-align: center;
+    font-size: 40px;
+    font-weight: bold;
+    padding: 20px;
+    margin-bottom: 20px;
+}
+.droga {
+    position: relative;
+    height: 128px;
+    border-bottom: 24px solid black;
+}
+.bialePasy {
+    position: absolute;
+    bottom: -18px;
+    width: 100%;
+    height: 12px;
+    background-color: black;
+    border-spacing: 0;
+}
+.td1 {
+    width: 4%;
+    background-color: white;
+}
+.car1, .car2, .car3 {
+    position: absolute;
+    right: 0;
+    top: -8.5px;
+    width: 300px;
+    transform: translateX(100%);
+    animation: przejazd 25.5s linear infinite;
+}
+.car1 {
+    animation-delay: 0s;
+}
+.car2 {
+    animation-delay: 8.5s;
+    top: -5px;
+}
+.car3 {
+    animation-delay: 17s;
+    top: -55px;
+}
+@keyframes przejazd {
+    0% {
+        left: 100%;
+        transform: translateX(100%);
+    }
+    31.37% {
+        left: -300px;
+        transform: translateX(0);
+    }
+    99.99% {
+        left: -300px;
+        transform: translateX(0);
+    }
+    100% {
+        left: 100%;
+        transform: translateX(100%);
+    }
+}
+
+/* 3. Menu*/
+.navWew {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 100px;
+    height: 60px;
+    margin-top: 20px;
+    background-color: #55361c;
+    font-size: 20px;
+}
+.navWew a {
+    text-decoration: none;
+    color: #faf8ef;
+}
+.navWew a:visited {
+    color: #e9e2be;
+}
+.navWew a:hover {
+    text-decoration: underline;
+    color: #e9e2be;
+    transition: 0.3s;
+    scale: 1.15;
+}
+
+.navZew, .navZewSlow {
+    float: left;
+    width: 15%;
+    background-color: #55361c;
+}
+.navZew {
+    height: 175.6vh;
+}
+.navZewSlow {
+    height: 104vh;
+}
+.linki {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 50px;
+    position: fixed;
+    top: 250px;
+    left: 8px;
+    width: 15%;
+    padding-top: 100px;
+    box-sizing: border-box;
+    text-align: center;
+    font-size: 20px;
+}
+.navZew a, .navZewSlow a {
+    text-decoration: none;
+    color: #faf8ef;
+}
+.navZew a:hover, .navZewSlow a:hover {
+    text-decoration: underline;
+    color: #e9e2be;
+    transition: 0.3s;
+    scale: 1.15;
+}
+.przyciskMenu {
+    display: none;
+}
+
+/* 4. main */
+main {
+    float: right;
+    width: 85%;
+    padding: 20px;
+    padding-bottom: 0;
+    box-sizing: border-box;
+    font-size: large;
+}
+.general {
+    background-color: #6b4423;
+    color: #e7e2c6;
+    border-radius: 16px;
+    padding: 15px;
+    padding-top: 1px;
+}
+footer {
+    clear: both;
+    width: 100%;
+    margin-top: 20px;
+    padding: 10px;
+    box-sizing: border-box;
+    background-color: #6b4423;
+    color: beige;
+    text-align: center;
+    font-size: 25px;
+    font-weight: bold;
+}
+footer p {
+    margin: 0;
+}
+
+/* 5. Ranking i galeria */
+#tabela {
+    padding-bottom: 20px;
+}
+#tabela table {
+    width: 70%;
+    margin: auto;
+    border: 3px dashed #55361c;
+    background-color: #55361c;
+    text-align: center;
+}
+#galeria {
+    padding-bottom: 30px;
+    text-align: center;
+}
+#galeria img {
+    width: 40%;
+    margin: auto;
+}
+
+/* 5.5 Film i mapa */
+#media {
+    padding-bottom: 20px;
+}
+.rzad {
+    display: flex;
+    gap: 20px;
+}
+.blok {
+    flex: 1;
+}
+.blok iframe {
+    width: 100%;
+    height: 300px;
+    border: 0;
+}
+/*6. Słownik */
+.slowniczek {
+    margin-bottom: 20px;
+}
+.pojecie {
+    margin: 15px 0;
+    padding: 5px 15px;
+    background-color: #55361c;
+    border-radius: 10px;
+}
+.pojecie h2 {
+    color: #faf8ef;
+}
+
+/* 7. Historia rekordów */
+#rekordy table {
+    width: 95%;
+    margin: auto;
+    border: 3px dashed #55361c;
+    border-collapse: collapse;
+    background-color: #55361c;
+    text-align: center;
+}
+#rekordy th, #rekordy td {
+    padding: 8px;
+    border-bottom: 1px solid #6b4423;
+}
+#rekordy th {
+    color: #faf8ef;
+}
+.legenda {
+    font-size: 15px;
+    text-align: center;
+}
+
+/* 8. Formularz */
+fieldset {
+    margin-bottom: 20px;
+}
+#imie, #email, select, textarea {
+    width: 100%;
+    box-sizing: border-box;
+}
+.radio, .check {
+    display: block;
+}
+.przyciski {
+    text-align: center;
+}
+
+/* 9. Nav na stronach */
+.navZewRek {
+    height: 76vh;
+    margin-bottom: 198px;
+}
+.form {
+    height: 81vh;
+    margin-bottom: 145px;
+}
+
+/* 10. Tablet */
+@media (max-width: 1199px) {
+    .tekstLogo {
+        font-size: 30px;
+        line-height: 36px;
+        padding: 15px;
+    }
+    .navWew {
+        height: auto;
+        gap: 40px;
+        padding: 15px 10px;
+        border-bottom: 2px solid #6b4423;
+        font-size: 18px;
+    }
+    .navZew, .navZewSlow {
+        width: 100%;
+        height: auto;
+        margin-top: 0;
+    }
+    .linki {
+        position: static;
+        flex-direction: row;
+        justify-content: center;
+        gap: 25px;
+        width: 100%;
+        padding: 15px 10px;
+        font-size: 16px;
+    }
+    main {
+        width: 100%;
+    }
+    footer {
+        font-size: 20px;
+    }
+    #tabela table {
+        width: 95%;
+    }
+    #galeria {
+        width: 60%;
+    }
+    #rekordy table {
+        width: 100%;
+    }
+    .navZewRek, .form {
+        height: auto;
+        margin-bottom: 0;
+    }
+    
+}
+
+/* 11. Telefon */
+@media (max-width: 599px) {
+    .tekstLogo {
+        font-size: 20px;
+        line-height: 26px;
+        padding: 10px;
+    }
+    .przyciskMenu {
+        display: block;
+        width: 100%;
+        padding: 12px;
+        border: 0;
+        background-color: #55361c;
+        color: #faf8ef;
+        font-size: 18px;
+    }
+    .linki {
+        display: none;
+        flex-direction: column;
+        gap: 15px;
+        padding: 10px 10px 15px;
+    }
+    .navZew.otwarte .linki, .navZewSlow.otwarte .linki {
+        display: flex;
+    }
+    .navWew {
+        gap: 10px;
+        padding: 10px;
+        font-size: 15px;
+    }
+    main {
+        padding: 10px;
+        padding-bottom: 0;
+        font-size: medium;
+    }
+    .general {
+        padding: 10px;
+        padding-top: 1px;
+        border-radius: 10px;
+    }
+    h1 {
+        font-size: 24px;
+    }
+    footer {
+        font-size: 16px;
+    }
+    #tabela table, #rekordy table {
+        display: block;
+        width: 100%;
+        overflow: auto;
+        font-size: 13px;
+    }
+    #rekordy th, #rekordy td {
+        padding: 5px;
+    }
+    #galeria {
+        display: none;
+    }
+    .rzad {
+        flex-direction: column;
+    }
+    .ukryj {
+        display: none;
+    }
+}

@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="author" content="Błażej Koryciński">
+    <meta name="keywords" content="najszybsze auta, hypercary, rekordy prędkości">
+    <meta name="description" content="Formularz: zagłosuj na ulubiony hypercar i zostaw opinię o stronie.">
+    <title>Formularz</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="navZewSlow form">
+        <button type="button" class="przyciskMenu" onclick="this.parentElement.classList.toggle('otwarte')">☰ Menu</button>
+        <div class="linki">
+            <a href="index.html">Strona Główna</a>
+            <a href="slowniczek.html">Słownik</a>
+            <a href="historiaRekordow.html">Historia rekordów</a>
+            <a href="formularz.html">Formularz</a>
+            <a href="https://pl.wikipedia.org/wiki/Lista_najszybszych_samochod%C3%B3w_osobowych" target="_blank">Dowiedz się więcej (wikipedia)</a>
+        </div>
+    </div>
+
+    <main>
+        <div class="general">
+            <h1>Formularz</h1>
+            <p>Zagłosuj na swój ulubiony samochód i zostaw opinię o stronie.</p>
+
+            <form id="formularz">
+                <fieldset>
+                    <legend>Twoje dane</legend>
+                    <label for="imie">Imię</label><br>
+                    <input type="text" id="imie" name="imie" placeholder="np. Jan" required><br><br>
+
+                    <label for="email">Adres e-mail</label><br>
+                    <input type="email" id="email" name="email" placeholder="np. jan@example.com" required>
+                </fieldset>
+
+                <fieldset>
+                    <legend>Ulubiony samochód</legend>
+                    <label for="auto">Wybierz z rankingu</label>
+                    <select id="auto" name="auto" required>
+                        <option value="">-- wybierz --</option>
+                        <option>Koenigsegg Jesko Absolut</option>
+                        <option>SSC Tuatara</option>
+                        <option>Bugatti Chiron Super Sport 300+</option>
+                        <option>Koenigsegg Agera RS</option>
+                        <option>Hennessey Venom GT</option>
+                        <option>Bugatti Veyron Super Sport</option>
+                        <option>Rimac Nevera R</option>
+                    </select>
+                </fieldset>
+
+                <fieldset>
+                    <legend>Rekordy prędkości</legend>
+                    <p>Czy rekord powinien być uznany tylko po dwóch przejazdach w przeciwnych kierunkach?</p>
+                    <label class="radio"><input type="radio" name="rekord" required> Tak</label>
+                    <label class="radio"><input type="radio" name="rekord"> Nie</label>
+                    <label class="radio"><input type="radio" name="rekord"> Nie wiem</label>
+                </fieldset>
+
+                <fieldset>
+                    <legend>Co Cię interesuje?</legend>
+                    <label class="check"><input type="checkbox" name="temat"> Silniki i moc</label>
+                    <label class="check"><input type="checkbox" name="temat"> Aerodynamika</label>
+                    <label class="check"><input type="checkbox" name="temat"> Samochody elektryczne</label>
+                    <label class="check"><input type="checkbox" name="temat"> Historia rekordów</label>
+                </fieldset>
+
+                <fieldset>
+                    <legend>Opinia</legend>
+                    <label for="opinia">Co sądzisz o stronie?</label>
+                    <textarea id="opinia" name="opinia" placeholder="Napisz kilka słów..."></textarea>
+                </fieldset>
+
+                <div class="przyciski">
+                    <button type="submit">Wyślij</button>
+                    <button type="reset">Wyczyść</button>
+                </div>
+            </form>
+
+            <div id="komunikat"></div>
+        </div>
+    </main>
+
+    <footer>
+        <p>Błażej Koryciński 2tb</p>
+    </footer>
+
+    <script>
+        const formularz = document.getElementById("formularz");
+        const komunikat = document.getElementById("komunikat");
+
+        formularz.addEventListener("submit", function (e) {
+            e.preventDefault();
+            const imie = document.getElementById("imie").value.trim();
+            const auto = document.getElementById("auto").value;
+            komunikat.textContent = "Dziękujemy, " + imie + "! Twój głos na: " + auto + " został zapisany.";
+            komunikat.style.display = "block";
+            formularz.reset();
+            komunikat.scrollIntoView({ behavior: "smooth" });
+        });
+
+        formularz.addEventListener("reset", function () {
+            komunikat.style.display = "none";
+        });
+    </script>
+
+</body>
+</html>
